@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard – EduConnect{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <div class="container-fluid py-4 px-4">
+
+        <!-- Header -->
+        <div class="admin-page-header mb-4">
+            <h2><i class="bi bi-speedometer2 me-3"></i>Admin Dashboard</h2>
+            <p class="text-muted">Overview of all student feedback and contact submissions</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-3 mb-4">
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card glass-card" style="--accent: #6c63ff">
+                    <div class="stat-card-icon"><i class="bi bi-chat-square-text-fill"></i></div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-num">{{ stats.total_feedback }}</div>
+                        <div class="stat-card-label">Total Feedbacks</div>
+                    </div>
+                    <div class="stat-card-badge">All</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card glass-card" style="--accent: #f8961e">
+                    <div class="stat-card-icon"><i class="bi bi-hourglass-split"></i></div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-num">{{ stats.pending_feedback }}</div>
+                        <div class="stat-card-label">Pending Review</div>
+                    </div>
+                    <div class="stat-card-badge pending">Pending</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card glass-card" style="--accent: #4cc9f0">
+                    <div class="stat-card-icon"><i class="bi bi-envelope-fill"></i></div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-num">{{ stats.total_contacts }}</div>
+                        <div class="stat-card-label">Contact Queries</div>
+                    </div>
+                    <div class="stat-card-badge">All</div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card glass-card" style="--accent: #f72585">
+                    <div class="stat-card-icon"><i class="bi bi-bell-fill"></i></div>
+                    <div class="stat-card-info">
+                        <div class="stat-card-num">{{ stats.unread_contacts }}</div>
+                        <div class="stat-card-label">Unread Contacts</div>
+                    </div>
+                    <div class="stat-card-badge unread">Unread</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <!-- Rating Overview -->
+            <div class="col-lg-4">
+                <div class="admin-card glass-card h-100">
+                    <div class="admin-card-header">
+                        <i class="bi bi-star-fill text-warning me-2"></i> Average Rating
+                    </div>
+                    <div class="text-center py-4">
+                        <div class="big-rating">{{ avg_overall }}</div>
+                        <div class="rating-stars text-warning fs-3">
+                            {% for i in range(1, 6) %}
+                                {% if avg_overall >= i %}
+                                    <i class="bi bi-star-fill"></i>
+                                {% elif avg_overall >= i - 0.5 %}
+                                    <i class="bi bi-star-half"></i>
+                                {% else %}
+                                    <i class="bi bi-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="text-muted mt-2">Overall Student Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Department Breakdown -->
+            <div class="col-lg-8">
+                <div class="admin-card glass-card h-100">
+                    <div class="admin-card-header">
+                        <i class="bi bi-bar-chart-fill me-2"></i> Feedback by Department
+                    </div>
+                    <canvas id="deptChart" height="130"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Recent Feedback -->
+            <div class="col-lg-6">
+                <div class="admin-card glass-card">
+                    <div class="admin-card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-chat-square-text-fill me-2"></i>Recent Feedback</span>
+                        <a href="{{ url_for('admin.feedback_list') }}" class="btn btn-sm btn-outline-glass">View All</a>
+                    </div>
+                    {% if recent_feedback %}
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead><tr><th>Student</th><th>Category</th><th>Rating</th><th>Status</th><th></th></tr></thead>
+                            <tbody>
+                            {% for fb in recent_feedback %}
+                            <tr>
+                                <td>{% if fb.is_anonymous %}<em class="text-muted">Anonymous</em>{% else %}{{ fb.student_name }}{% endif %}</td>
+                                <td><span class="badge-category">{{ fb.category }}</span></td>
+                                <td>
+                                    {% for i in range(fb.overall_rating) %}<i class="bi bi-star-fill text-warning"></i>{% endfor %}
+                                </td>
+                                <td><span class="status-badge status-{{ fb.status }}">{{ fb.status }}</span></td>
+                                <td><a href="{{ url_for('admin.feedback_detail', feedback_id=fb.id) }}" class="btn btn-xs btn-outline-glass"><i class="bi bi-eye"></i></a></td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="empty-state"><i class="bi bi-inbox"></i><p>No feedback yet</p></div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Recent Contacts -->
+            <div class="col-lg-6">
+                <div class="admin-card glass-card">
+                    <div class="admin-card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-envelope-fill me-2"></i>Recent Contacts</span>
+                        <a href="{{ url_for('admin.contact_list') }}" class="btn btn-sm btn-outline-glass">View All</a>
+                    </div>
+                    {% if recent_contacts %}
+                    <div class="table-responsive">
+                        <table class="table admin-table">
+                            <thead><tr><th>Name</th><th>Subject</th><th>Type</th><th>Status</th><th></th></tr></thead>
+                            <tbody>
+                            {% for c in recent_contacts %}
+                            <tr>
+                                <td>{{ c.name }}</td>
+                                <td class="text-truncate" style="max-width:150px">{{ c.subject }}</td>
+                                <td>{{ c.query_type or '–' }}</td>
+                                <td><span class="status-badge status-{{ c.status }}">{{ c.status }}</span></td>
+                                <td><a href="{{ url_for('admin.contact_detail', contact_id=c.id) }}" class="btn btn-xs btn-outline-glass"><i class="bi bi-eye"></i></a></td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="empty-state"><i class="bi bi-inbox"></i><p>No contacts yet</p></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-3 mt-3">
+            <div class="col-12">
+                <div class="quick-actions glass-card">
+                    <h6 class="mb-3"><i class="bi bi-lightning-charge-fill me-2"></i>Quick Actions</h6>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{{ url_for('admin.feedback_list') }}" class="btn btn-outline-glass"><i class="bi bi-chat-square-text-fill me-2"></i>All Feedbacks</a>
+                        <a href="{{ url_for('admin.feedback_list') }}?status=pending" class="btn btn-outline-glass"><i class="bi bi-hourglass-split me-2"></i>Pending</a>
+                        <a href="{{ url_for('admin.contact_list') }}" class="btn btn-outline-glass"><i class="bi bi-envelope-fill me-2"></i>All Contacts</a>
+                        <a href="{{ url_for('admin.contact_list') }}?status=unread" class="btn btn-outline-glass"><i class="bi bi-bell-fill me-2"></i>Unread</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-glow-sm"><i class="bi bi-person-plus-fill me-2"></i>Add Admin</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const deptData = {{ dept_counts | tojson }};
+const ctx = document.getElementById('deptChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: Object.keys(deptData),
+        datasets: [{
+            label: 'Feedbacks',
+            data: Object.values(deptData),
+            backgroundColor: [
+                '#6c63ff','#f72585','#4cc9f0','#f8961e','#43aa8b','#e76f51','#7400b8','#80b918'
+            ],
+            borderRadius: 8,
+            borderSkipped: false,
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#aaa' } },
+            x: { grid: { display: false }, ticks: { color: '#aaa' } }
+        }
+    }
+});
+</script>
+{% endblock %}

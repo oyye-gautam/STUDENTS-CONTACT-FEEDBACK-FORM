@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Feedback #{{ fb.id }} – Admin{% endblock %}
+{% block content %}
+<div class="admin-layout">
+<div class="container-fluid py-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-chat-square-text-fill me-3"></i>Feedback #{{ fb.id }}</h2>
+        <a href="{{ url_for('admin.feedback_list') }}" class="btn btn-outline-glass"><i class="bi bi-arrow-left me-2"></i>Back</a>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="admin-card glass-card mb-4">
+                <div class="admin-card-header"><i class="bi bi-person-fill me-2"></i>Student Information</div>
+                <div class="row g-3 p-3">
+                    <div class="col-md-6"><label class="detail-label">Name</label>
+                        <p>{% if fb.is_anonymous %}<em class="text-muted">Anonymous</em>{% else %}{{ fb.student_name }}{% endif %}</p></div>
+                    <div class="col-md-6"><label class="detail-label">Email</label><p>{{ fb.student_email }}</p></div>
+                    <div class="col-md-4"><label class="detail-label">Student ID</label><p>{{ fb.student_id }}</p></div>
+                    <div class="col-md-4"><label class="detail-label">Department</label><p>{{ fb.department }}</p></div>
+                    <div class="col-md-4"><label class="detail-label">Year / Semester</label><p>{{ fb.year_of_study }} – Sem {{ fb.semester }}</p></div>
+                </div>
+            </div>
+            <div class="admin-card glass-card mb-4">
+                <div class="admin-card-header"><i class="bi bi-star-fill me-2 text-warning"></i>Ratings</div>
+                <div class="row g-3 p-3">
+                    {% for label, val in [('Curriculum', fb.curriculum_rating), ('Teaching Quality', fb.teaching_quality_rating), ('Infrastructure', fb.infrastructure_rating), ('Library', fb.library_rating)] %}
+                    <div class="col-md-6">
+                        <label class="detail-label">{{ label }}</label>
+                        <div>{% if val %}{% for i in range(val) %}<i class="bi bi-star-fill text-warning"></i>{% endfor %} <small class="text-muted">{{ val }}/5</small>{% else %}<span class="text-muted">N/A</span>{% endif %}</div>
+                    </div>
+                    {% endfor %}
+                    <div class="col-12">
+                        <label class="detail-label fw-bold">Overall Rating</label>
+                        <div class="fs-5">{% for i in range(fb.overall_rating) %}<i class="bi bi-star-fill text-warning"></i>{% endfor %} <strong>{{ fb.overall_rating }}/5</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-card glass-card">
+                <div class="admin-card-header"><i class="bi bi-pencil-fill me-2"></i>Feedback Content</div>
+                <div class="p-3">
+                    <div class="mb-3"><label class="detail-label">Category / Subject / Teacher</label>
+                        <p>{{ fb.category }} {% if fb.subject_name %}– {{ fb.subject_name }}{% endif %} {% if fb.teacher_name %}({{ fb.teacher_name }}){% endif %}</p></div>
+                    {% if fb.strengths %}<div class="mb-3"><label class="detail-label">Strengths</label><p>{{ fb.strengths }}</p></div>{% endif %}
+                    <div class="mb-3"><label class="detail-label">Areas for Improvement</label><p>{{ fb.improvements }}</p></div>
+                    {% if fb.suggestions %}<div class="mb-3"><label class="detail-label">Suggestions</label><p>{{ fb.suggestions }}</p></div>{% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="admin-card glass-card">
+                <div class="admin-card-header"><i class="bi bi-gear-fill me-2"></i>Admin Actions</div>
+                <div class="p-3">
+                    <form method="POST" action="{{ url_for('admin.feedback_detail', feedback_id=fb.id) }}" novalidate>
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3"><label class="form-label">Status</label>{{ form.status(class="form-select") }}</div>
+                        <div class="mb-3"><label class="form-label">Admin Notes / Reply</label>{{ form.admin_notes(class="form-control", rows=5, placeholder="Internal notes or response...") }}</div>
+                        <button type="submit" class="btn btn-glow w-100"><i class="bi bi-check-circle-fill me-2"></i>Update</button>
+                    </form>
+                    <hr>
+                    <form method="POST" action="{{ url_for('admin.feedback_delete', feedback_id=fb.id) }}" onsubmit="return confirm('Delete this feedback?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-danger w-100"><i class="bi bi-trash me-2"></i>Delete Feedback</button>
+                    </form>
+                </div>
+            </div>
+            <div class="admin-card glass-card mt-3">
+                <div class="admin-card-header"><i class="bi bi-clock-fill me-2"></i>Timeline</div>
+                <div class="p-3">
+                    <p class="small text-muted mb-1">Submitted: <strong>{{ fb.submitted_at.strftime('%d %b %Y, %I:%M %p') }}</strong></p>
+                    {% if fb.reviewed_at %}<p class="small text-muted">Reviewed: <strong>{{ fb.reviewed_at.strftime('%d %b %Y, %I:%M %p') }}</strong></p>{% endif %}
+                    <span class="status-badge status-{{ fb.status }} fs-6 mt-2 d-inline-block">{{ fb.status }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

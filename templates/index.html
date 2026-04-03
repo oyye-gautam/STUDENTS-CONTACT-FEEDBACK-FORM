@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block title %}Home – EduConnect College Portal{% endblock %}
+
+{% block content %}
+<!-- ─── Hero Section ──────────────────────────────────────────────────────── -->
+<section class="hero-section">
+    <div class="hero-particles" id="particles"></div>
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-7 hero-content animate__animated animate__fadeInLeft">
+                <span class="hero-badge"><i class="bi bi-stars me-2"></i>Welcome to EduConnect</span>
+                <h1 class="hero-title">Your Voice <span class="gradient-text">Shapes</span> Our College</h1>
+                <p class="hero-subtitle">Share feedback on curriculum, teaching quality, and campus life. Contact us for any queries. Together we build a better learning environment.</p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('feedback.submit') }}" class="btn btn-glow me-3">
+                        <i class="bi bi-chat-square-text-fill me-2"></i>Give Feedback
+                    </a>
+                    <a href="{{ url_for('contact.submit') }}" class="btn btn-outline-glass">
+                        <i class="bi bi-envelope-fill me-2"></i>Contact Us
+                    </a>
+                </div>
+                <div class="hero-stats mt-5">
+                    <div class="stat-item">
+                        <div class="stat-number">{{ total_feedback }}</div>
+                        <div class="stat-label">Feedbacks Received</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">{{ total_contacts }}</div>
+                        <div class="stat-label">Queries Answered</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Confidential</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-flex justify-content-center animate__animated animate__fadeInRight">
+                <div class="hero-illustration">
+                    <div class="floating-card card-1 glass-card">
+                        <i class="bi bi-star-fill text-warning"></i>
+                        <span>4.8/5 Average Rating</span>
+                    </div>
+                    <div class="floating-card card-2 glass-card">
+                        <i class="bi bi-shield-check-fill text-success"></i>
+                        <span>100% Anonymous Option</span>
+                    </div>
+                    <div class="floating-card card-3 glass-card">
+                        <i class="bi bi-lightning-charge-fill text-info"></i>
+                        <span>Instant Submission</span>
+                    </div>
+                    <div class="hero-orb"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── Features Section ──────────────────────────────────────────────────── -->
+<section class="section-padding features-section">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">What We Offer</span>
+            <h2 class="section-title">Comprehensive <span class="gradient-text">Student Portal</span></h2>
+            <p class="section-subtitle">Everything you need to communicate with your institution</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card glass-card animate-hover">
+                    <div class="feature-icon-wrap" style="--icon-color: #6c63ff;">
+                        <i class="bi bi-chat-square-text-fill"></i>
+                    </div>
+                    <h4>Curriculum Feedback</h4>
+                    <p>Rate and review your curriculum, subjects, teaching methodology, and suggest improvements for a better academic experience.</p>
+                    <a href="{{ url_for('feedback.submit') }}" class="feature-link">Submit Now <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card glass-card animate-hover">
+                    <div class="feature-icon-wrap" style="--icon-color: #f72585;">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <h4>Faculty Evaluation</h4>
+                    <p>Provide honest feedback on teaching quality, responsiveness, and subject expertise of your professors and lecturers.</p>
+                    <a href="{{ url_for('feedback.submit') }}" class="feature-link">Evaluate <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card glass-card animate-hover">
+                    <div class="feature-icon-wrap" style="--icon-color: #4cc9f0;">
+                        <i class="bi bi-building-fill"></i>
+                    </div>
+                    <h4>Infrastructure Review</h4>
+                    <p>Share your experience about labs, classrooms, hostel, canteen, library resources, and other campus facilities.</p>
+                    <a href="{{ url_for('feedback.submit') }}" class="feature-link">Review <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card glass-card animate-hover">
+                    <div class="feature-icon-wrap" style="--icon-color: #f8961e;">
+                        <i class="bi bi-envelope-fill"></i>
+                    </div>
+                    <h4>Contact Administration</h4>
+                    <p>Reach out to the college administration for admission queries, academic issues, fees, scholarships, and other concerns.</p>
+                    <a href="{{ url_for('contact.submit') }}" class="feature-link">Contact <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card glass-card animate-hover">
+                    <div class="feature-icon-wrap" style="--icon-color: #43aa8b;">
+                        <i class="bi bi-eye-slash-fill"></i>
+                    </div>
+                    <h4>Anonymous Feedback</h4>
+                    <p>Submit your feedback anonymously. Your identity remains completely confidential when you choose to stay anonymous.</p>
+                    <a href="{{ url_for('feedback.submit') }}" class="feature-link">Stay Anonymous <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card glass-card animate-hover">
+                    <div class="feature-icon-wrap" style="--icon-color: #e76f51;">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h4>Real-time Tracking</h4>
+                    <p>Our admin team reviews every submission and takes action. Track the impact of your feedback through visible improvements.</p>
+                    <a href="{{ url_for('feedback.submit') }}" class="feature-link">Learn More <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── How It Works ──────────────────────────────────────────────────────── -->
+<section class="section-padding how-section">
+    <div class="container">
+        <div class="section-header text-center mb-5">
+            <span class="section-badge">Process</span>
+            <h2 class="section-title">How It <span class="gradient-text">Works</span></h2>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-3 text-center">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="bi bi-person-fill"></i></div>
+                    <h5>Enter Your Details</h5>
+                    <p>Fill in your student information securely.</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="bi bi-star-fill"></i></div>
+                    <h5>Rate & Review</h5>
+                    <p>Rate various aspects and write your feedback.</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="bi bi-send-fill"></i></div>
+                    <h5>Submit</h5>
+                    <p>Submit your feedback or contact message.</p>
+                </div>
+            </div>
+            <div class="col-md-3 text-center">
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="bi bi-check-circle-fill"></i></div>
+                    <h5>Action Taken</h5>
+                    <p>Admin reviews and takes necessary action.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CTA Section ───────────────────────────────────────────────────────── -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2 class="cta-title">Ready to Make a Difference?</h2>
+        <p class="cta-subtitle">Your feedback helps shape a better future for all students.</p>
+        <div class="cta-actions">
+            <a href="{{ url_for('feedback.submit') }}" class="btn btn-glow me-3">
+                <i class="bi bi-chat-square-text-fill me-2"></i>Give Feedback
+            </a>
+            <a href="{{ url_for('contact.submit') }}" class="btn btn-outline-glass">
+                <i class="bi bi-envelope-fill me-2"></i>Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

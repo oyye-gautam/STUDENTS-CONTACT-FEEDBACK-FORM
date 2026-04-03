@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Contact #{{ contact.id }} – Admin{% endblock %}
+{% block content %}
+<div class="admin-layout">
+<div class="container-fluid py-4 px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-envelope-open-fill me-3"></i>Contact #{{ contact.id }}</h2>
+        <a href="{{ url_for('admin.contact_list') }}" class="btn btn-outline-glass"><i class="bi bi-arrow-left me-2"></i>Back</a>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="admin-card glass-card mb-4">
+                <div class="admin-card-header"><i class="bi bi-person-fill me-2"></i>Sender Details</div>
+                <div class="row g-3 p-3">
+                    <div class="col-md-6"><label class="detail-label">Name</label><p>{{ contact.name }}</p></div>
+                    <div class="col-md-6"><label class="detail-label">Email</label><p>{{ contact.email }}</p></div>
+                    <div class="col-md-6"><label class="detail-label">Phone</label><p>{{ contact.phone or 'Not provided' }}</p></div>
+                    <div class="col-md-6"><label class="detail-label">Query Type</label><p>{{ contact.query_type or '–' }}</p></div>
+                </div>
+            </div>
+            <div class="admin-card glass-card mb-4">
+                <div class="admin-card-header"><i class="bi bi-chat-fill me-2"></i>Message</div>
+                <div class="p-3">
+                    <h5 class="mb-2">{{ contact.subject }}</h5>
+                    <p style="white-space: pre-wrap;">{{ contact.message }}</p>
+                </div>
+            </div>
+            {% if contact.admin_reply %}
+            <div class="admin-card glass-card" style="border-left: 3px solid #6c63ff;">
+                <div class="admin-card-header"><i class="bi bi-reply-fill me-2"></i>Admin Reply</div>
+                <div class="p-3"><p>{{ contact.admin_reply }}</p>
+                <small class="text-muted">Replied: {{ contact.replied_at.strftime('%d %b %Y') if contact.replied_at else 'N/A' }}</small></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="col-lg-4">
+            <div class="admin-card glass-card">
+                <div class="admin-card-header"><i class="bi bi-reply-fill me-2"></i>Reply & Update</div>
+                <div class="p-3">
+                    <form method="POST" novalidate>
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3"><label class="form-label">Status</label>{{ form.status(class="form-select") }}</div>
+                        <div class="mb-3"><label class="form-label">Reply to Student</label>{{ form.admin_reply(class="form-control", rows=6, placeholder="Type your reply...") }}</div>
+                        <button type="submit" class="btn btn-glow w-100"><i class="bi bi-send-fill me-2"></i>Send & Update</button>
+                    </form>
+                    <hr>
+                    <form method="POST" action="{{ url_for('admin.contact_delete', contact_id=contact.id) }}" onsubmit="return confirm('Delete?')">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-danger w-100"><i class="bi bi-trash me-2"></i>Delete</button>
+                    </form>
+                </div>
+            </div>
+            <div class="admin-card glass-card mt-3">
+                <div class="admin-card-header"><i class="bi bi-clock-fill me-2"></i>Timeline</div>
+                <div class="p-3">
+                    <p class="small text-muted">Submitted: <strong>{{ contact.submitted_at.strftime('%d %b %Y, %I:%M %p') }}</strong></p>
+                    <span class="status-badge status-{{ contact.status }}">{{ contact.status }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block title %}Give Feedback – EduConnect{% endblock %}
+{% block meta_desc %}Submit your feedback about college curriculum, teaching quality, and facilities{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <div class="page-hero-inner">
+            <span class="section-badge"><i class="bi bi-chat-square-text-fill me-2"></i>Student Feedback</span>
+            <h1>Share Your <span class="gradient-text">Feedback</span></h1>
+            <p>Help us improve by sharing your experience. Your feedback is completely confidential.</p>
+        </div>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="form-card glass-card">
+                    <form method="POST" action="{{ url_for('feedback.submit') }}" novalidate id="feedbackForm">
+                        {{ form.hidden_tag() }}
+
+                        <!-- Student Info -->
+                        <div class="form-section-header">
+                            <div class="form-section-icon"><i class="bi bi-person-fill"></i></div>
+                            <h4>Student Information</h4>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.student_name.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.student_name(class="form-control" + (" is-invalid" if form.student_name.errors else ""), placeholder="Enter your full name") }}
+                                {% for e in form.student_name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.student_email.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.student_email(class="form-control" + (" is-invalid" if form.student_email.errors else ""), placeholder="your@email.com") }}
+                                {% for e in form.student_email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">{{ form.student_id.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.student_id(class="form-control" + (" is-invalid" if form.student_id.errors else ""), placeholder="Enrollment Number") }}
+                                {% for e in form.student_id.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">{{ form.department.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.department(class="form-select" + (" is-invalid" if form.department.errors else "")) }}
+                                {% for e in form.department.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.year_of_study.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.year_of_study(class="form-select" + (" is-invalid" if form.year_of_study.errors else "")) }}
+                                {% for e in form.year_of_study.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.semester.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.semester(class="form-select" + (" is-invalid" if form.semester.errors else "")) }}
+                                {% for e in form.semester.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Feedback Category -->
+                        <div class="form-section-header">
+                            <div class="form-section-icon"><i class="bi bi-tag-fill"></i></div>
+                            <h4>Feedback Category</h4>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label">{{ form.category.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.category(class="form-select" + (" is-invalid" if form.category.errors else "")) }}
+                                {% for e in form.category.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">{{ form.subject_name.label.text }}</label>
+                                {{ form.subject_name(class="form-control", placeholder="e.g. Data Structures") }}
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">{{ form.teacher_name.label.text }}</label>
+                                {{ form.teacher_name(class="form-control", placeholder="e.g. Prof. Sharma") }}
+                            </div>
+                        </div>
+
+                        <!-- Ratings -->
+                        <div class="form-section-header">
+                            <div class="form-section-icon"><i class="bi bi-star-fill"></i></div>
+                            <h4>Rate Your Experience</h4>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            {% for field in [form.curriculum_rating, form.teaching_quality_rating, form.infrastructure_rating, form.library_rating] %}
+                            <div class="col-md-6">
+                                <label class="form-label">{{ field.label.text }}</label>
+                                <div class="star-rating-group" data-field="{{ field.id }}">
+                                    {% for val, label_t in [(1,'Poor'),(2,'Below Avg'),(3,'Average'),(4,'Good'),(5,'Excellent')] %}
+                                    <label class="star-label" title="{{ label_t }}">
+                                        <input type="radio" name="{{ field.name }}" value="{{ val }}" class="d-none star-radio" {% if field.data == val %}checked{% endif %}>
+                                        <i class="bi bi-star-fill star-icon"></i>
+                                    </label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">{{ form.overall_rating.label.text }} <span class="text-danger">*</span></label>
+                                <div class="star-rating-group large" data-field="{{ form.overall_rating.id }}">
+                                    {% for val, label_t in [(1,'Poor'),(2,'Below Avg'),(3,'Average'),(4,'Good'),(5,'Excellent')] %}
+                                    <label class="star-label" title="{{ label_t }}">
+                                        <input type="radio" name="{{ form.overall_rating.name }}" value="{{ val }}" class="d-none star-radio" {% if form.overall_rating.data == val %}checked{% endif %}>
+                                        <i class="bi bi-star-fill star-icon"></i>
+                                    </label>
+                                    {% endfor %}
+                                </div>
+                                {% for e in form.overall_rating.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+                            </div>
+                        </div>
+
+                        <!-- Written Feedback -->
+                        <div class="form-section-header">
+                            <div class="form-section-icon"><i class="bi bi-pencil-fill"></i></div>
+                            <h4>Written Feedback</h4>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-12">
+                                <label class="form-label">{{ form.strengths.label.text }}</label>
+                                {{ form.strengths(class="form-control", rows=3, placeholder="What do you appreciate most about your college experience?") }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">{{ form.improvements.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.improvements(class="form-control" + (" is-invalid" if form.improvements.errors else ""), rows=4, placeholder="What areas need significant improvement?") }}
+                                {% for e in form.improvements.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">{{ form.suggestions.label.text }}</label>
+                                {{ form.suggestions(class="form-control", rows=3, placeholder="Any specific suggestions or recommendations you would like to make?") }}
+                            </div>
+                        </div>
+
+                        <!-- Anonymous Option -->
+                        <div class="anonymous-toggle mb-4">
+                            <label class="custom-check-label">
+                                {{ form.is_anonymous(class="custom-checkbox") }}
+                                <div class="custom-check-box"></div>
+                                <div>
+                                    <strong><i class="bi bi-eye-slash me-2"></i>Submit Anonymously</strong>
+                                    <p class="text-muted small mb-0">Your name will be hidden from administrators</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-glow btn-lg w-100">
+                                <i class="bi bi-send-fill me-2"></i>Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/star_rating.js') }}"></script>
+{% endblock %}

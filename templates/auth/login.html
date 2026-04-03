@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Login – EduConnect Admin{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-5">
+                <div class="auth-card glass-card animate__animated animate__fadeInUp">
+                    <div class="auth-header text-center">
+                        <div class="auth-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                        <h2>Admin Login</h2>
+                        <p>Access the EduConnect administration panel</p>
+                    </div>
+                    <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            {{ form.username(class="form-control" + (" is-invalid" if form.username.errors else ""), placeholder="Enter username") }}
+                            {% for e in form.username.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            {{ form.password(class="form-control" + (" is-invalid" if form.password.errors else ""), placeholder="Enter password") }}
+                            {% for e in form.password.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                        </div>
+                        <div class="mb-4">
+                            <label class="d-flex align-items-center gap-2">
+                                {{ form.remember_me() }} <span>Remember me</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-glow w-100 btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                        </button>
+                    </form>
+                    <div class="auth-footer text-center mt-4">
+                        <a href="{{ url_for('main.index') }}" class="text-muted">
+                            <i class="bi bi-arrow-left me-1"></i>Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

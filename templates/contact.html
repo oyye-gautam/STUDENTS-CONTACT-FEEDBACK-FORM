@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Contact Us – EduConnect{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="container">
+        <div class="page-hero-inner">
+            <span class="section-badge"><i class="bi bi-envelope-fill me-2"></i>Get in Touch</span>
+            <h1>Contact <span class="gradient-text">Administration</span></h1>
+            <p>Have a question or concern? We're here to help. Fill out the form below and we'll respond promptly.</p>
+        </div>
+    </div>
+</div>
+
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Info Cards -->
+            <div class="col-lg-4">
+                <div class="contact-info-wrap">
+                    <div class="contact-info-card glass-card mb-3">
+                        <div class="contact-info-icon" style="--c:#6c63ff"><i class="bi bi-telephone-fill"></i></div>
+                        <div>
+                            <h6>Phone</h6>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card glass-card mb-3">
+                        <div class="contact-info-icon" style="--c:#f72585"><i class="bi bi-envelope-fill"></i></div>
+                        <div>
+                            <h6>Email</h6>
+                            <p>info@college.edu</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card glass-card mb-3">
+                        <div class="contact-info-icon" style="--c:#4cc9f0"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <h6>Address</h6>
+                            <p>College Road, Campus, City 123456</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card glass-card mb-3">
+                        <div class="contact-info-icon" style="--c:#f8961e"><i class="bi bi-clock-fill"></i></div>
+                        <div>
+                            <h6>Office Hours</h6>
+                            <p>Mon–Fri, 9:00 AM – 5:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card glass-card">
+                        <div class="contact-info-icon" style="--c:#43aa8b"><i class="bi bi-lightning-charge-fill"></i></div>
+                        <div>
+                            <h6>Response Time</h6>
+                            <p>Within 2–3 working days</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="form-card glass-card">
+                    <form method="POST" action="{{ url_for('contact.submit') }}" novalidate>
+                        {{ form.hidden_tag() }}
+
+                        <div class="form-section-header">
+                            <div class="form-section-icon"><i class="bi bi-person-fill"></i></div>
+                            <h4>Your Information</h4>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.name.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="Your full name") }}
+                                {% for e in form.name.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.email.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""), placeholder="your@email.com") }}
+                                {% for e in form.email.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.phone.label.text }}</label>
+                                {{ form.phone(class="form-control", placeholder="+91 XXXXX XXXXX") }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.query_type.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.query_type(class="form-select" + (" is-invalid" if form.query_type.errors else "")) }}
+                                {% for e in form.query_type.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="form-section-header">
+                            <div class="form-section-icon"><i class="bi bi-chat-fill"></i></div>
+                            <h4>Your Message</h4>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.subject.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.subject(class="form-control" + (" is-invalid" if form.subject.errors else ""), placeholder="Brief subject line") }}
+                                {% for e in form.subject.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">{{ form.department_query.label.text }}</label>
+                                {{ form.department_query(class="form-select") }}
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">{{ form.message.label.text }} <span class="text-danger">*</span></label>
+                                {{ form.message(class="form-control" + (" is-invalid" if form.message.errors else ""), rows=6, placeholder="Describe your query in detail...") }}
+                                {% for e in form.message.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-glow btn-lg w-100">
+                            <i class="bi bi-send-fill me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
